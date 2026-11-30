@@ -8,7 +8,10 @@ import com.securetrust.loans.exception.ResourceNotFoundException;
 import com.securetrust.loans.mapper.LoansMapper;
 import com.securetrust.loans.repository.LoansRepository;
 import com.securetrust.loans.service.ILoansService;
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -18,15 +21,21 @@ import java.util.Random;
 @AllArgsConstructor
 public class LoansServiceImpl implements ILoansService {
 
+    private static final Logger logger = LoggerFactory.getLogger(LoansServiceImpl.class);
     private LoansRepository loansRepository;
+    private MeterRegistry meterRegistry;
 
     @Override
     public void createLoan(String mobileNumber) {
         Optional<Loans> optionalLoans = loansRepository.findByMobileNumber(mobileNumber);
         if (optionalLoans.isPresent()) {
+            logger.warn("Loan already registered with mobileNumber: {}", mobileNumber);
             throw new LoanAlreadyExistsException("Loan already registered with given mobileNumber " + mobileNumber);
         }
-        loansRepository.save(createNewLoan(mobileNumber));
+        Loans newLoan = loansRepository.save(createNewLoan(mobileNumber));
+        logger.debug("Created new loan with loanNumber: {} for mobileNumber: {}",
+                newLoan.getLoanNumber(), mobileNumber);
+        meterRegistry.counter("loans.operations", "operation", "created").increment();
     }
 
     private Loans createNewLoan(String mobileNumber) {
@@ -55,6 +64,8 @@ public class LoansServiceImpl implements ILoansService {
                 () -> new ResourceNotFoundException("Loan", "LoanNumber", loansDto.getLoanNumber()));
         LoansMapper.mapToLoans(loansDto, loans);
         loansRepository.save(loans);
+        logger.debug("Updated loan with loanNumber: {}", loansDto.getLoanNumber());
+        meterRegistry.counter("loans.operations", "operation", "updated").increment();
         return true;
     }
 
@@ -64,6 +75,8 @@ public class LoansServiceImpl implements ILoansService {
                 () -> new ResourceNotFoundException("Loan", "mobileNumber", mobileNumber)
         );
         loansRepository.deleteById(loans.getLoanId());
+        logger.debug("Deleted loan with loanNumber: {}", loans.getLoanNumber());
+        meterRegistry.counter("loans.operations", "operation", "deleted").increment();
         return true;
     }
 
