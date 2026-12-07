@@ -92,6 +92,7 @@ public class AccountsServiceImpl implements IAccountsService {
             customerRepository.save(customer);
             isUpdated = true;
         }
+        meterRegistry.counter("accounts.operations", "operation", "updated").increment();
         return isUpdated;
     }
 
