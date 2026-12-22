@@ -13,10 +13,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 LOG_DIR="${SCRIPT_DIR}/.build-logs"
 
-DEFAULT_SERVICES=(configserver accounts loans cards gatewayserver)
+DEFAULT_SERVICES=(configserver accounts loans cards gatewayserver message)
 
 DOCKER_NAMESPACE="azeem650"
-DEFAULT_IMAGE_TAG="v6"
+DEFAULT_IMAGE_TAG="v7"
 
 PARALLEL=false
 PUSH=false

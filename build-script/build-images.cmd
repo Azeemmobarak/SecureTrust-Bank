@@ -13,9 +13,9 @@ set "SCRIPT_DIR=%~dp0"
 for %%I in ("%SCRIPT_DIR%..") do set "PROJECT_ROOT=%%~fI"
 
 set "DOCKER_NAMESPACE=azeem650"
-set "IMAGE_TAG=v6"
+set "IMAGE_TAG=v7"
 
-set "SERVICES=configserver eurekaserver accounts loans cards gatewayserver"
+set "SERVICES=configserver eurekaserver accounts loans cards gatewayserver message"
 
 set "PARALLEL=0"
 set "PUSH=0"
