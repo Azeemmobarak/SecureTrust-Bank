@@ -2,6 +2,7 @@ package com.securetrust.accounts.service.impl;
 
 import com.securetrust.accounts.constants.AccountsConstants;
 import com.securetrust.accounts.dto.AccountsDto;
+import com.securetrust.accounts.dto.AccountsMsgDto;
 import com.securetrust.accounts.dto.CustomerDto;
 import com.securetrust.accounts.entity.Accounts;
 import com.securetrust.accounts.entity.Customer;
@@ -16,6 +17,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -29,6 +31,7 @@ public class AccountsServiceImpl implements IAccountsService {
     private AccountsRepository accountsRepository;
     private CustomerRepository customerRepository;
     private MeterRegistry meterRegistry;
+    private StreamBridge streamBridge;
 
     @Override
     public void createAccount(CustomerDto customerDto) {
@@ -44,8 +47,16 @@ public class AccountsServiceImpl implements IAccountsService {
         logger.debug("Created new account with accountNumber: {} for customerId: {}",
                 newAccount.getAccountNumber(), savedCustomer.getCustomerId());
         meterRegistry.counter("accounts.operations", "operation", "created").increment();
+        sendCommunication(newAccount, savedCustomer);
     }
 
+    private void sendCommunication(Accounts account, Customer customer) {
+        var accountsMsgDto = new AccountsMsgDto(account.getAccountNumber(), customer.getName(),
+                customer.getEmail(), customer.getMobileNumber());
+        logger.info("Sending Communication request for the details: {}", accountsMsgDto);
+        var result = streamBridge.send("sendCommunication-out-0", accountsMsgDto);
+        logger.info("Is the Communication request successfully triggered ? : {}", result);
+    }
 
     private Accounts createNewAccount(Customer customer) {
         Accounts newAccount = new Accounts();
@@ -107,6 +118,20 @@ public class AccountsServiceImpl implements IAccountsService {
         logger.debug("Deleted account and customer records for customerId: {}", customer.getCustomerId());
         meterRegistry.counter("accounts.operations", "operation", "deleted").increment();
         return true;
+    }
+
+    @Override
+    public boolean updateCommunicationStatus(Long accountNumber) {
+        boolean isUpdated = false;
+        if (accountNumber != null) {
+            Accounts accounts = accountsRepository.findById(accountNumber).orElseThrow(
+                    () -> new ResourceNotFoundException("Account", "AccountNumber", accountNumber.toString())
+            );
+            accounts.setCommunicationSw(true);
+            accountsRepository.save(accounts);
+            isUpdated = true;
+        }
+        return isUpdated;
     }
 
 }

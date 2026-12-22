@@ -28,6 +28,23 @@ spring:
         base-url: lb://loans
       cards:
         base-url: lb://cards
+  cloud:
+    function:
+      definition: updateCommunication
+    stream:
+      bindings:
+        updateCommunication-in-0:
+          destination: communication-
+          group: ${spring.application.name}
+        sendcommunication-out-0:
+          destination: send-communication
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    connection-timeout: 10s
+
 
 management:
   endpoints:
