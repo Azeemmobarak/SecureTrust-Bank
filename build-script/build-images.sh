@@ -16,7 +16,7 @@ LOG_DIR="${SCRIPT_DIR}/.build-logs"
 DEFAULT_SERVICES=(configserver accounts loans cards gatewayserver message)
 
 DOCKER_NAMESPACE="azeem650"
-DEFAULT_IMAGE_TAG="v7"
+DEFAULT_IMAGE_TAG="v8"
 
 PARALLEL=false
 PUSH=false
