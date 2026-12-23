@@ -6,17 +6,22 @@ spring:
       definition: email|sms
     stream:
       bindings:
-        emailsms-in-0:
+        email|sms-in-0:
           destination: send-communication
           group: ${spring.application.name}
-        emailsms-out-0:
+        email|sms-out-0:
           destination: communication-sent
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
-    connection-timeout: 10s
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
+#  Disabling RabbitMQ configuration as we are using Kafka for messaging...
+#  rabbitmq:
+#    host: localhost
+#    port: 5672
+#    username: guest
+#    password: guest
+#    connection-timeout: 10s
 
 
 server:
