@@ -5,8 +5,8 @@ appLabel: loans
 replicaCount: 1
 
 image:
-  repository: eazybytes/loans
-  tag: s14
+  repository: azeem650/loans
+  tag: v8
 
 containerPort: 8090
 
