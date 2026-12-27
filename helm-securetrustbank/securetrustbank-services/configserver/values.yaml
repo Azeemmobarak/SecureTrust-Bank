@@ -5,8 +5,8 @@ appLabel: configserver
 replicaCount: 1
 
 image:
-  repository: eazybytes/configserver
-  tag: s14
+  repository: azeem650/configserver
+  tag: v8
 
 containerPort: 8071
 
