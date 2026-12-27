@@ -5,8 +5,8 @@ appLabel: cards
 replicaCount: 1
 
 image:
-  repository: eazybytes/cards
-  tag: s14
+  repository: azeem650/cards
+  tag: v8
 
 containerPort: 9000
 
