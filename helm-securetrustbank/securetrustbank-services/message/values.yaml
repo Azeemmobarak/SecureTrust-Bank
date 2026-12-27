@@ -5,11 +5,11 @@ appLabel: message
 replicaCount: 1
 
 image:
-  repository: eazybytes/message
-  tag: s14
+  repository: azeem650/message
+  tag: v8
 
 # No containerPort - this service has no HTTP surface (Kafka
-# consumer/producer only), so eazybank-common's deployment template skips
+# consumer/producer only), so securetrustbank-common's deployment template skips
 # ports and probes entirely when this is unset.
 
 profileEnabled: false
