@@ -5,8 +5,8 @@ appLabel: eurekaserver
 replicaCount: 1
 
 image:
-  repository: eazybytes/eurekaserver
-  tag: s14
+  repository: azeem650/eurekaserver
+  tag: v8
 
 containerPort: 8070
 
