@@ -38,9 +38,9 @@ SecureTrust Bank is a sample banking platform built as Spring Boot microservices
              ┌───────────┴──────────────┐
              │                          │
      ┌───────▼─────────┐         ┌──────▼────────────┐
-     │ Kafka            │         │ Cards / Loans     │
-     │ event messaging  │         │ service clients   │
-     └───────┬──────────┘         └───────────────────┘
+     │ Kafka           │         │ Cards / Loans     │
+     │ event messaging │         │ service clients   │
+     └───────┬─────────┘         └───────────────────┘
              │
        ┌─────▼─────────┐
        │ Message       │
