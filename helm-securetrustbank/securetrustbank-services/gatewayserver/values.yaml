@@ -5,8 +5,8 @@ appLabel: gatewayserver
 replicaCount: 1
 
 image:
-  repository: eazybytes/gatewayserver
-  tag: s14
+  repository: azeem650/gatewayserver
+  tag: v8
 
 containerPort: 8072
 

@@ -1,1 +1,1 @@
-{{ include "eazybank.service" . }}
+{ { include "securetrustbank.service" . } }
