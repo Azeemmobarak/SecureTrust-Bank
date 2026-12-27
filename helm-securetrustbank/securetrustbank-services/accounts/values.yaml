@@ -1,6 +1,6 @@
 # Standalone defaults for this chart's own values. Note: rendering still
-# requires .Values.global to be supplied by a parent chart (eazybank-platform)
-# - see eazybank-common/templates/_deployment.tpl. Installing this chart with
+# requires .Values.global to be supplied by a parent chart (securetrustbank-platform)
+# - see securetrustbank-common/templates/_deployment.tpl. Installing this chart with
 # `helm install accounts .` and no parent will fail with a clear error rather
 # than silently rendering a broken ConfigMap reference.
 
@@ -11,8 +11,8 @@ appLabel: accounts
 replicaCount: 1
 
 image:
-  repository: eazybytes/accounts
-  tag: s14
+  repository: azeem650/accounts
+  tag: v8
 
 containerPort: 8080
 

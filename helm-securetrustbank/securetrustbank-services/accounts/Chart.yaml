@@ -3,9 +3,9 @@ name: accounts
 description: Accounts microservice
 type: application
 version: 0.1.0
-appVersion: "s14"
+appVersion: "v8"
 
 dependencies:
-  - name: eazybank-common
+  - name: securetrustbank-common
     version: 0.1.0
-    repository: "file://../../eazybank-common"
+    repository: "file://../../securetrustbank-common"
