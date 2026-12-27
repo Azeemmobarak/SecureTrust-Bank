@@ -2,9 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: redis-deployment
-  namespace: {{ .Values.global.namespace }}
+  namespace: { { .Values.global.namespace } }
   labels:
-    {{- include "eazybank.labels" (dict "ctx" $ "name" "redis") | nindent 4 }}
+    { { - include "securetrustbank.labels" (dict "ctx" $ "name" "redis") | nindent 4 } }
 spec:
   replicas: 1
   selector:
@@ -13,15 +13,15 @@ spec:
   template:
     metadata:
       labels:
-        {{- include "eazybank.podLabels" (dict "ctx" $ "name" "redis") | nindent 8 }}
+        { { - include "securetrustbank.podLabels" (dict "ctx" $ "name" "redis") | nindent 8 } }
     spec:
       containers:
         - name: redis
-          image: {{ .Values.redis.image | quote }}
+          image: { { .Values.redis.image | quote } }
           ports:
             - containerPort: 6379
           resources:
-            {{- toYaml .Values.redis.resources | nindent 12 }}
+            { { - toYaml .Values.redis.resources | nindent 12 } }
           readinessProbe:
             tcpSocket:
               port: 6379
@@ -36,9 +36,9 @@ apiVersion: v1
 kind: Service
 metadata:
   name: redis
-  namespace: {{ .Values.global.namespace }}
+  namespace: { { .Values.global.namespace } }
   labels:
-    {{- include "eazybank.labels" (dict "ctx" $ "name" "redis") | nindent 4 }}
+    { { - include "securetrustbank.labels" (dict "ctx" $ "name" "redis") | nindent 4 } }
 spec:
   selector:
     app: redis

@@ -1,27 +1,27 @@
 dependencies:
-- name: eazybank-common
-  repository: file://../eazybank-common
+- name: securetrustbank-common
+  repository: file://../securetrustbank-common
   version: 0.1.0
 - name: configserver
-  repository: file://../eazybank-services/configserver
+  repository: file://../securetrustbank-services/configserver
   version: 0.1.0
 - name: eurekaserver
-  repository: file://../eazybank-services/eurekaserver
+  repository: file://../securetrustbank-services/eurekaserver
   version: 0.1.0
 - name: accounts
-  repository: file://../eazybank-services/accounts
+  repository: file://../securetrustbank-services/accounts
   version: 0.1.0
 - name: loans
-  repository: file://../eazybank-services/loans
+  repository: file://../securetrustbank-services/loans
   version: 0.1.0
 - name: cards
-  repository: file://../eazybank-services/cards
+  repository: file://../securetrustbank-services/cards
   version: 0.1.0
 - name: gatewayserver
-  repository: file://../eazybank-services/gatewayserver
+  repository: file://../securetrustbank-services/gatewayserver
   version: 0.1.0
 - name: message
-  repository: file://../eazybank-services/message
+  repository: file://../securetrustbank-services/message
   version: 0.1.0
 digest: sha256:9104502df19e6932b5b6d524d6bc80077dc4080985b5f2be93569de208ed1871
 generated: "2026-09-27T16:25:06.749167+05:30"

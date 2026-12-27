@@ -1,39 +1,39 @@
 apiVersion: v2
-name: eazybank-platform
-description: Top-level umbrella chart - installs the entire eazybank platform (infra + all microservices) in one release
+name: securetrustbank-platform
+description: Top-level umbrella chart - installs the entire securetrustbank platform (infra + all microservices) in one release
 type: application
 version: 0.1.0
-appVersion: "s14"
+appVersion: "v8"
 
 dependencies:
-  - name: eazybank-common
+  - name: securetrustbank-common
     version: 0.1.0
-    repository: "file://../eazybank-common"
+    repository: "file://../securetrustbank-common"
 
   - name: configserver
     version: 0.1.0
-    repository: "file://../eazybank-services/configserver"
+    repository: "file://../securetrustbank-services/configserver"
 
   - name: eurekaserver
     version: 0.1.0
-    repository: "file://../eazybank-services/eurekaserver"
+    repository: "file://../securetrustbank-services/eurekaserver"
 
   - name: accounts
     version: 0.1.0
-    repository: "file://../eazybank-services/accounts"
+    repository: "file://../securetrustbank-services/accounts"
 
   - name: loans
     version: 0.1.0
-    repository: "file://../eazybank-services/loans"
+    repository: "file://../securetrustbank-services/loans"
 
   - name: cards
     version: 0.1.0
-    repository: "file://../eazybank-services/cards"
+    repository: "file://../securetrustbank-services/cards"
 
   - name: gatewayserver
     version: 0.1.0
-    repository: "file://../eazybank-services/gatewayserver"
+    repository: "file://../securetrustbank-services/gatewayserver"
 
   - name: message
     version: 0.1.0
-    repository: "file://../eazybank-services/message"
+    repository: "file://../securetrustbank-services/message"

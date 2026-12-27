@@ -2,9 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kafka-deployment
-  namespace: {{ .Values.global.namespace }}
+  namespace: { { .Values.global.namespace } }
   labels:
-    {{- include "eazybank.labels" (dict "ctx" $ "name" "kafka") | nindent 4 }}
+    { { - include "securetrustbank.labels" (dict "ctx" $ "name" "kafka") | nindent 4 } }
 spec:
   replicas: 1
   strategy:
@@ -15,11 +15,11 @@ spec:
   template:
     metadata:
       labels:
-        {{- include "eazybank.podLabels" (dict "ctx" $ "name" "kafka") | nindent 8 }}
+        { { - include "securetrustbank.podLabels" (dict "ctx" $ "name" "kafka") | nindent 8 } }
     spec:
       containers:
         - name: kafka
-          image: {{ .Values.kafka.image | quote }}
+          image: { { .Values.kafka.image | quote } }
           ports:
             - name: broker
               containerPort: 9092
@@ -47,14 +47,14 @@ spec:
             - name: KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS
               value: "0"
             - name: CLUSTER_ID
-              value: {{ .Values.kafka.clusterId | quote }}
+              value: { { .Values.kafka.clusterId | quote } }
           resources:
-            {{- toYaml .Values.kafka.resources | nindent 12 }}
+            { { - toYaml .Values.kafka.resources | nindent 12 } }
           startupProbe:
             tcpSocket:
               port: 9092
-            failureThreshold: {{ .Values.kafka.startupProbe.failureThreshold }}
-            periodSeconds: {{ .Values.kafka.startupProbe.periodSeconds }}
+            failureThreshold: { { .Values.kafka.startupProbe.failureThreshold } }
+            periodSeconds: { { .Values.kafka.startupProbe.periodSeconds } }
           readinessProbe:
             tcpSocket:
               port: 9092
@@ -68,9 +68,9 @@ apiVersion: v1
 kind: Service
 metadata:
   name: kafka
-  namespace: {{ .Values.global.namespace }}
+  namespace: { { .Values.global.namespace } }
   labels:
-    {{- include "eazybank.labels" (dict "ctx" $ "name" "kafka") | nindent 4 }}
+    { { - include "securetrustbank.labels" (dict "ctx" $ "name" "kafka") | nindent 4 } }
 spec:
   selector:
     app: kafka

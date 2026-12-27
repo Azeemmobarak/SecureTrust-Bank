@@ -1,8 +1,8 @@
-# Default values for the whole platform (the `eazybank` namespace, running
+# Default values for the whole platform (the `securetrustbank` namespace, running
 # the `default` Spring profile).
 #
 # `global.*` is propagated by Helm to every dependency chart automatically
-# (eazybank-common, and every eazybank-services/* chart) - this is the single
+# (securetrustbank-common, and every securetrustbank-services/* chart) - this is the single
 # source of truth those charts read from. Anything NOT under `global` here
 # configures a resource that lives directly in this chart (namespace itself,
 # secrets, the infra pieces).
@@ -14,10 +14,10 @@
 # own values.yaml.
 
 global:
-  namespace: eazybank
+  namespace: securetrustbank
   # Value of the app.kubernetes.io/part-of label on every resource.
-  partOf: eazybank
-  configMapName: eazybank-configmap
+  partOf: securetrustbank
+  configMapName: securetrustbank-configmap
   # Picks which configserver files each service loads: `default` loads the
   # base files (accounts.yml, ...). values/values-qa.yaml switches this to qa
   # and values/values-prod.yaml to prod.
@@ -42,7 +42,7 @@ secrets:
   keycloakAdminPassword: admin
 
 redis:
-  image: "redis:7.4-alpine"
+  image: "redis:latest"
   resources:
     requests:
       cpu: 100m
@@ -52,7 +52,7 @@ redis:
       memory: 256Mi
 
 grafanaLgtm:
-  image: "grafana/otel-lgtm:0.29.2"
+  image: "grafana/otel-lgtm:latest"
   # Type of the `grafana-lgtm` Service (UI on 3000, OTLP on 4317/4318).
   service:
     type: LoadBalancer
@@ -68,7 +68,7 @@ grafanaLgtm:
     periodSeconds: 5
 
 kafka:
-  image: "apache/kafka:4.3.1"
+  image: "apache/kafka:4.4.0"
   clusterId: "MkU3OEVBNTcwNTJENDM2Qk"
   resources:
     requests:
@@ -82,7 +82,7 @@ kafka:
     periodSeconds: 5
 
 keycloak:
-  image: "quay.io/keycloak/keycloak:26.7.0"
+  image: "quay.io/keycloak/keycloak:26.8.2"
   service:
     type: LoadBalancer
   resources:

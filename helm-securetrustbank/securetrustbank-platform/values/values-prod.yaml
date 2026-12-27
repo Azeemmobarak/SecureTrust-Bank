@@ -1,13 +1,13 @@
 # Prod environment overrides. Merge on top of ../values.yaml. Run from the
-# chart root (eazybank-platform/):
+# chart root (securetrustbank-platform/):
 #   helm dependency build .
-#   helm install eazybank-prod . -f values/values-prod.yaml --namespace eazybank-prod --create-namespace
+#   helm install securetrustbank-prod . -f values/values-prod.yaml --namespace securetrustbank-prod --create-namespace
 #
 # Only deltas from the defaults are listed here.
 
 global:
-  namespace: eazybank-prod
-  configMapName: eazybank-configmap
+  namespace: securetrustbank-prod
+  configMapName: securetrustbank-configmap
   # Matches the prod-profile config files already served by configserver
   # (accounts-prod.yml, loans-prod.yml, cards-prod.yml).
   springProfilesActive: prod

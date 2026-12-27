@@ -1,8 +1,8 @@
-{{- if .Values.namespace.create }}
+{ { - if .Values.namespace.create } }
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: {{ .Values.global.namespace }}
+  name: { { .Values.global.namespace } }
   labels:
-    {{- include "eazybank.commonLabels" $ | nindent 4 }}
-{{- end }}
+    { { - include "securetrustbank.commonLabels" $ | nindent 4 } }
+  { { - end } }
